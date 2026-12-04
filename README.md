@@ -84,6 +84,14 @@ validateCalendar({ timeZone: 'Europe/Berln', week: { 'mon-fry': '9-17' } });
 // ]
 ```
 
+> **Use `defineCalendar` on hot paths.** To notice that a plain object changed,
+> every call re-serializes it with `JSON.stringify` before it can reuse the
+> compiled form. That is cheap for a few rules and noticeable for a big one: with
+> 2,000 holidays, `isOpen` on a plain object is about ten times slower than on
+> the frozen calendar `defineCalendar` returns, which is compiled once and never
+> checked again. Define the calendar at module level, or whenever its source data
+> changes, and pass the result around.
+
 Holiday data is up to you: pass the dates from wherever you keep them.
 
 ## Open now
