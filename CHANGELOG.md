@@ -1,5 +1,11 @@
 # business-time-primitives
 
+## 1.0.3
+
+### Patch Changes
+
+- 46ea3a2: The README now recommends `defineCalendar` for hot paths: a plain calendar object is re-serialized on every call to detect changes, which makes `isOpen` on a 2,000-holiday calendar about ten times slower.
+
 ## 1.0.2
 
 ### Patch Changes
